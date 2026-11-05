@@ -440,7 +440,7 @@ class _SessionBase(object):
     deembedding_compensation_gain = _attributes.AttributeViReal64(1150325)
     '''Type: float
 
-    Returns the de-embedding gain applied to compensate for the mismatch on the specified port. Use the Active Channel property to specify the name of the port to configure for de-embedding.
+    Returns the de-embedding gain applied to compensate for the effects of the external network on the selected port. Use the Active Channel property to specify the name of the port to configure for de-embedding.
 
     If de-embedding is enabled, NI-RFSA uses the returned compensation gain to remove the effects of the external network between the instrument and the DUT.
 
@@ -449,9 +449,9 @@ class _SessionBase(object):
     deembedding_selected_table = _attributes.AttributeViString(1150308)
     '''Type: str
 
-    Selects the de-embedding table to apply to the measurements on the specified port.
+    Selects the de-embedding table to apply to the measurements on the specified port or calibration plane.
 
-    To use this property, you must use the channelName parameter of the _set_attribute_vi_string method to specify the name of the port to configure for de-embedding.
+    To use this property, you must use the channelName parameter of the _set_attribute_vi_string method to specify the port or calibration plane selector to configure for de-embedding.
 
     If de-embedding is enabled, NI-RFSA uses the specified table to remove the effects of the external network between the instrument and the DUT.
 
@@ -490,17 +490,17 @@ class _SessionBase(object):
 
     **Defined Values**:
 
-    +------------------------------------+-------------------------------------------------------------------------+
-    | Name                               | Description                                                             |
-    +====================================+=========================================================================+
-    | DeembeddingType.NONE               | De-embedding is not applied to the measurement.                         |
-    +------------------------------------+-------------------------------------------------------------------------+
-    | DeembeddingType.SCALAR             | De-embeds the measurement using only the gain term.                     |
-    +------------------------------------+-------------------------------------------------------------------------+
-    | DeembeddingType.VECTOR             | De-embeds the measurement using the gain term and the reflection term.  |
-    +------------------------------------+-------------------------------------------------------------------------+
-    | DeembeddingType.AMPLITUDE_FLATNESS | De-embeds the measurement using wideband amplitude flatness correction. |
-    +------------------------------------+-------------------------------------------------------------------------+
+    +------------------------------------+-------------------------------------------------------------------------------------------------+
+    | Name                               | Description                                                                                     |
+    +====================================+=================================================================================================+
+    | DeembeddingType.NONE               | De-embedding is not applied to the measurement.                                                 |
+    +------------------------------------+-------------------------------------------------------------------------------------------------+
+    | DeembeddingType.SCALAR             | De-embeds the measurement using only the gain term at center frequency.                         |
+    +------------------------------------+-------------------------------------------------------------------------------------------------+
+    | DeembeddingType.VECTOR             | De-embeds the measurement using the gain term and the reflection term.                          |
+    +------------------------------------+-------------------------------------------------------------------------------------------------+
+    | DeembeddingType.AMPLITUDE_FLATNESS | De-embeds the measurement using the gain term across the instantaneous bandwidth of the device. |
+    +------------------------------------+-------------------------------------------------------------------------------------------------+
 
     Tip:
     This property can be set/get on specific ports within your :py:class:`nirfsa.Session` instance.
@@ -1144,7 +1144,7 @@ class _SessionBase(object):
     digitizer_sample_clock_timebase_rate = _attributes.AttributeViReal64(1150022)
     '''Type: float
 
-    Specifies the frequency, in hertz (Hz), of the external clock used as the timebase source if you set the digitizer_sample_clock_timebase_source property to an external source, such as NIRFSA_VAL_CLK_IN, DigitizerSampleClockTimebaseSource.LO_REF_CLK, or DigitizerSampleClockTimebaseSource.DOWNCONVERTER_LO2_OUT
+    Specifies the frequency, in hertz (Hz), of the external clock used as the timebase source if you set the digitizer_sample_clock_timebase_source property to an external source, such as NIRFSA_VAL_CLK_IN_STR, DigitizerSampleClockTimebaseSource.LO_REF_CLK, or DigitizerSampleClockTimebaseSource.DOWNCONVERTER_LO2_OUT
 
     **PXI-5661**If this property is set to a value less than 60 MHz, signals at frequencies just above the 20 MHz passband of the downconverter may be aliased back into the passband. This aliasing occurs because the IF frequency of the downconverter is 15 MHz, and the upper end of the passband is 25 MHz. At sampling rates below 60 MHz, the Nyquist frequency is close to the end of the passband and creates aliases that are not filtered effectively by the downconverter.
 
@@ -2953,7 +2953,7 @@ class _SessionBase(object):
     **Note**
     For the PXIe-5663/5663E/5665/5667/5668, NI-RFSA enables dithering by default. At I/Q rates above 50 MS/s, the dither noise can affect phase coherency performance and leak into the lower frequencies and the upper frequencies of the IF passband. Refer to the digitizer_dither_enabled property for more information about dithering.
 
-    For the PXIe-5663/5663E/5665/5667, when you set the digitizer_sample_clock_timebase_source property to NIRFSA_VAL_ONBOARD_CLOCK, the downconverter instantaneous bandwidth is greater than or equal to the coerced I/Q rate times 0.8. For the PXIe-5665, the actual signal bandwidth is further limited by the combination of the chosen IF filter and anti-aliasing filter.
+    For the PXIe-5663/5663E/5665/5667, when you set the digitizer_sample_clock_timebase_source property to NIRFSA_VAL_ONBOARD_CLOCK_STR, the downconverter instantaneous bandwidth is greater than or equal to the coerced I/Q rate times 0.8. For the PXIe-5665, the actual signal bandwidth is further limited by the combination of the chosen IF filter and anti-aliasing filter.
 
     ----
 
@@ -3983,7 +3983,7 @@ class _SessionBase(object):
 
     Specifies the Reference Clock rate, in Hz, of the signal present at the REF IN or CLK IN connector.
 
-    This property is only valid when the ref_clock_source property is set to NIRFSA_VAL_CLK_IN, NIRFSA_VAL_REF_IN, or ReferenceClockSource.REF_IN_2.
+    This property is only valid when the ref_clock_source property is set to NIRFSA_VAL_CLK_IN_STR, NIRFSA_VAL_REF_IN_STR, or ReferenceClockSource.REF_IN_2.
 
     **Valid Values**:
 
@@ -5025,6 +5025,48 @@ class _SessionBase(object):
 
         '''
         self._interpreter.configure_spectrum_frequency_start_stop(self._repeated_capability, start_frequency, stop_frequency)
+
+    @ivi_synchronized
+    def disable_calibration_plane(self):
+        r'''disable_calibration_plane
+
+        Disables the calibration plane for the specified channel for de-embedding.
+
+        **Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860
+
+        Tip:
+        This method can be called on specific channels within your :py:class:`nirfsa.Session` instance.
+        Use Python index notation on the repeated capabilities container channels to specify a subset,
+        and then call this method on the result.
+
+        Example: :py:meth:`my_session.channels[ ... ].disable_calibration_plane`
+
+        To call the method on all channels, you can call it directly on the :py:class:`nirfsa.Session`.
+
+        Example: :py:meth:`my_session.disable_calibration_plane`
+        '''
+        self._interpreter.disable_calibration_plane(self._repeated_capability)
+
+    @ivi_synchronized
+    def enable_calibration_plane(self):
+        r'''enable_calibration_plane
+
+        Enables the calibration plane for the specified channel for de-embedding.
+
+        **Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860
+
+        Tip:
+        This method can be called on specific channels within your :py:class:`nirfsa.Session` instance.
+        Use Python index notation on the repeated capabilities container channels to specify a subset,
+        and then call this method on the result.
+
+        Example: :py:meth:`my_session.channels[ ... ].enable_calibration_plane`
+
+        To call the method on all channels, you can call it directly on the :py:class:`nirfsa.Session`.
+
+        Example: :py:meth:`my_session.enable_calibration_plane`
+        '''
+        self._interpreter.enable_calibration_plane(self._repeated_capability)
 
     def error_message(self, error_code):
         r'''error_message
@@ -6964,16 +7006,18 @@ class Session(_SessionBase):
     def configure_deembedding_table_interpolation_linear(self, port, table_name, format):
         r'''configure_deembedding_table_interpolation_linear
 
-        Selects the linear interpolation method.
+        Selects the linear interpolation method for the specified port or calibration plane.
 
         If the carrier frequency does not match a row in the de-embedding table, NI-RFSA performs a linear interpolation based on the entries in the de-embedding table to determine the parameters to use for de-embedding.
 
         **Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860
 
-        Args:
-            port (str): Specifies the name of the port. The only valid value for the PXIe-5840/5841/5842/5860 is "" (empty string).
+        Multiple calibration planes are supported only on PXIe-5840/5841/5842/5860.
 
-            table_name (str): Specifies the name of the table.
+        Args:
+            port (str): Specifies the port or calibration plane using the format calplane::<calplane_name>/port::<port_name>. Devices that donot have multiple ports, use only calibration plane, for example: calplane::<calplane_name>.  If no calibration plane name is specified, the default calibration plane instance is used. The default value is  (empty string).
+
+            table_name (str): Specifies the name of the de-embedding table.
 
             format (enums.LinearInterpolationFormat): Specifies the format of parameters to interpolate. **Defined Values** :
 
@@ -6996,16 +7040,18 @@ class Session(_SessionBase):
     def configure_deembedding_table_interpolation_nearest(self, port, table_name):
         r'''configure_deembedding_table_interpolation_nearest
 
-        Selects the nearest interpolation method.
+        Selects the nearest interpolation method for the specified port or calibration plane.
 
         NI-RFSA uses the parameters of the table nearest to the carrier frequency for de-embedding.
 
         **Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860
 
-        Args:
-            port (str): Specifies the name of the port. The only valid value for the PXIe-5840/5841/5842/5860 is "" (empty string).
+        Multiple calibration planes are supported only on PXIe-5840/5841/5842/5860.
 
-            table_name (str): Specifies the name of the table.
+        Args:
+            port (str): Specifies the port or calibration plane using the format calplane::<calplane_name>/port::<port_name>. Devices that donot have multiple ports, use only calibration plane, for example: calplane::<calplane_name>.  If no calibration plane name is specified, the default calibration plane instance is used. The default value is  (empty string).
+
+            table_name (str): Specifies the name of the de-embedding table.
 
         '''
         self._interpreter.configure_deembedding_table_interpolation_nearest(port, table_name)
@@ -7014,16 +7060,18 @@ class Session(_SessionBase):
     def configure_deembedding_table_interpolation_spline(self, port, table_name):
         r'''configure_deembedding_table_interpolation_spline
 
-        Selects the spline interpolation method.
+        Selects the spline interpolation method for the specified port or calibration plane.
 
         If the carrier frequency does not match a row in the de-embedding table, NI-RFSA performs a spline interpolation based on the entries in the de-embedding table to determine the parameters to use for de-embedding.
 
         **Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860
 
-        Args:
-            port (str): Specifies the name of the port. The only valid value for the PXIe-5840/5841/5842/5860 is "" (empty string).
+        Multiple calibration planes are supported only on PXIe-5840/5841/5842/5860.
 
-            table_name (str): Specifies the name of the table.
+        Args:
+            port (str): Specifies the port or calibration plane using the format calplane::<calplane_name>/port::<port_name>. Devices that donot have multiple ports, use only calibration plane, for example: calplane::<calplane_name>.  If no calibration plane name is specified, the default calibration plane instance is used. The default value is  (empty string).
+
+            table_name (str): Specifies the name of the de-embedding table.
 
         '''
         self._interpreter.configure_deembedding_table_interpolation_spline(port, table_name)
@@ -7408,20 +7456,32 @@ class Session(_SessionBase):
     def _create_deembedding_sparameter_table_array(self, port, table_name, frequencies, sparameter_table, number_of_ports, sparameter_orientation):
         r'''_create_deembedding_sparameter_table_array
 
-        Creates an s-parameter de-embedding table for the port from the input data.
+        Creates an S-parameter de-embedding table for the specified port or calibration plane from the input data.
 
-        If you only create one table for a port, NI-RFSA automatically selects that table to de-embed the measurement.
+        A calibration plane can be specified using the format calplane::<calplane_name>/port::<port_name>.
 
-        **Supported Devices** : PXIe-5830/5831/5832/5840/5841/5842/5860
+        The calibration plane is created within the context of the specified port. If a calibration plane name is not provided, NI-RFSA uses the default calibration plane for the specified port.
+
+        For devices that do not have multiple ports, use only the calibration plane portion of the selector, for example calplane::<calplane_name>.
+
+        Creating the first de-embedding table for a calibration plane on a port enables that calibration plane by default.
+
+        If only one de-embedding table exists for a port or calibration plane, NI-RFSA automatically selects that table when performing de-embedding.
+
+        **Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860
+
+        Multiple calibration planes are supported only on PXIe-5840/5841/5842/5860.
 
         **Related Topics**
 
         `De-embedding Overview <https://www.ni.com/docs/en-US/bundle/pxie-5840/page/de-embedding-overview.html>`_
 
-        Args:
-            port (str): Specifies the name of the port. The only valid value for the PXIe-5840/5841/5842/5860 is "" (empty string).
+        `S-parameters <https://www.ni.com/docs/en-US/bundle/pxie-5840/page/de-embedding-overview.html#GUID-0AD828DE-398A-45C6-ABBA-4208DEB7DE1B__GUID-67A69775-E4DB-4FA2-84FE-C05977ED4184>`_
 
-            table_name (str): Specifies the name of the table. The name must be unique for a given port, but not across ports. If you use the same name as an existing table, the table is replaced.
+        Args:
+            port (str): Accepts either a port name or a calibration plane selector. Use calplane::<calplane_name>/port::<port_name> to target a calibration plane for that port. For PXIe-5840/5841/5842/5860 devices, the supported values are an empty string or calplane::<calplane_name>.
+
+            table_name (str): Specifies the name of the de-embedding table. If a table with the same name already exists in the calibration plane for the specified port, the existing table is replaced.
 
             frequencies (numpy.array(dtype=numpy.float64)): Specifies the frequencies for the SPARAMETER_TABLE rows. Frequencies must be unique and in ascending order.
 
@@ -7469,11 +7529,21 @@ class Session(_SessionBase):
     def create_deembedding_sparameter_table_s2p_file(self, port, table_name, s2p_file_path, sparameter_orientation):
         r'''create_deembedding_sparameter_table_s2p_file
 
-        Creates an S-parameter de-embedding table for the port based on the specified S2P file.
+        Creates an S-parameter de-embedding table for the specified port or calibration plane based on the specified S2P file.
 
-        If you only create one table for a port, NI-RFSA automatically selects that table to de-embed the measurement.
+        A calibration plane can be specified using the format calplane::<calplane_name>/port::<port_name>.
+
+        The calibration plane is created within the context of the specified port. If a calibration plane name is not provided, NI-RFSA uses the default calibration plane for the specified port.
+
+        For devices that do not have multiple ports, use only the calibration plane portion of the selector, for example calplane::<calplane_name>.
+
+        Creating the first de-embedding table for a calibration plane on a port enables that calibration plane by default.
+
+        If only one de-embedding table exists for a port or calibration plane, NI-RFSA automatically selects that table when performing de-embedding.
 
         **Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860
+
+        Multiple calibration planes are supported only on PXIe-5840/5841/5842/5860.
 
         **Related Topics**
 
@@ -7482,11 +7552,11 @@ class Session(_SessionBase):
         `S-parameters <https://www.ni.com/docs/en-US/bundle/pxie-5840/page/de-embedding-overview.html#GUID-0AD828DE-398A-45C6-ABBA-4208DEB7DE1B__GUID-67A69775-E4DB-4FA2-84FE-C05977ED4184>`_
 
         Args:
-            port (str): Specifies the name of the port. The only valid value for the PXIe-5840/5841/5842/5860 is "" (empty string).
+            port (str): Accepts either a port name or a calibration plane selector. Use calplane::<calplane_name>/port::<port_name> to target a calibration plane for that port. For PXIe-5840/5841/5842/5860 devices, the supported values are an empty string or calplane::<calplane_name>.
 
-            table_name (str): Specifies the name of the table. The name must be unique for a given port, but not across ports. If you use the same name as an existing table, the table is replaced.
+            table_name (str): Specifies the name of the de-embedding table. If a table with the same name already exists in the calibration plane for the specified port, the existing table is replaced.
 
-            s2p_file_path (str): Specifies the path to the S2P file that contains de-embedding information for the specified port.
+            s2p_file_path (str): Specifies the path to the S2P file that contains de-embedding information for the specified port or calibration plane.
 
             sparameter_orientation (enums.SparameterOrientation): Specifies the orientation of the data in the S2P file relative to the port on the DUT port. **Defined Values** :
 
@@ -7507,7 +7577,7 @@ class Session(_SessionBase):
     def delete_all_deembedding_tables(self):
         r'''delete_all_deembedding_tables
 
-        Deletes all configured de-embedding tables for the session.
+        Deletes all de-embedding tables configured for the current session.
 
         **Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860
         '''
@@ -7517,14 +7587,16 @@ class Session(_SessionBase):
     def delete_deembedding_table(self, port, table_name):
         r'''delete_deembedding_table
 
-        Deletes the selected de-embedding table for a given port.
+        Deletes the selected de-embedding table for the specified port or calibration plane.
 
         **Supported Devices**: PXIe-5830/5831/5832/5840/5841/5842/5860
 
-        Args:
-            port (str): Specifies the name of the port. The only valid value for the PXIe-5840/5841/5842/5860 is "" (empty string).
+        Multiple calibration planes are supported only on PXIe-5840/5841/5842/5860.
 
-            table_name (str): Specifies the name of the table.
+        Args:
+            port (str): Accepts either a port name or a calibration plane selector. Use calplane::<calplane_name>/port::<port_name> to target a calibration plane for that port. For PXIe-5840/5841/5842/5860 devices, the supported values are an empty string or calplane::<calplane_name>.
+
+            table_name (str): Specifies the name of the de-embedding table.
 
         '''
         self._interpreter.delete_deembedding_table(port, table_name)
@@ -8163,7 +8235,7 @@ class Session(_SessionBase):
 
         During a device reset, routes of signals between this and other devices are released, regardless of which device created the route. For example, a trigger signal exported to a PXI trigger line that is used by another device is no longer exported.
 
-        On the PXI-5600, if you are driving the PXI_CLK10 line, you continue to drive the clock even after a device reset. To stop driving the PXI_CLK10 line, use the ConfigurePxiChassisClk10 method and set the **pxiClk10Source** parameter to NIRFSA_VAL_NONE or set the PXI_CHASSIS_CLK10_SOURCE property to NIRFSA_VAL_NONE.
+        On the PXI-5600, if you are driving the PXI_CLK10 line, you continue to drive the clock even after a device reset. To stop driving the PXI_CLK10 line, use the ConfigurePxiChassisClk10 method and set the **pxiClk10Source** parameter to NIRFSA_VAL_NONE_STR or set the PXI_CHASSIS_CLK10_SOURCE property to NIRFSA_VAL_NONE_STR.
 
         **Supported Devices**: PXI-5600, PXIe-5601/5603/5605/5606 (external digitizer mode), PXI-5661, PXIe-5663/5663E/5665/5667/5668, PXIe-5693/5694/5698
 

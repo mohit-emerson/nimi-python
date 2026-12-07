@@ -158,7 +158,7 @@ class GrpcStubInterpreter(object):
     def configure_ref_clock(self, clock_source, ref_clock_rate):  # noqa: N802
         self._invoke(
             self._client.ConfigureRefClock,
-            grpc_types.ConfigureRefClockRequest(vi=self._vi, clock_source_raw=clock_source.value, ref_clock_rate=ref_clock_rate),
+            grpc_types.ConfigureRefClockRequest(vi=self._vi, clock_source=clock_source.value, ref_clock_rate=ref_clock_rate),
         )
 
     def configure_software_edge_advance_trigger(self):  # noqa: N802
@@ -476,7 +476,7 @@ class GrpcStubInterpreter(object):
             self._client.IsSelfCalValid,
             grpc_types.IsSelfCalValidRequest(vi=self._vi),
         )
-        return response.self_cal_valid, enums.SelfCalSteps(response.valid_steps_raw)
+        return response.self_cal_valid, enums.SelfCalSteps(response.valid_steps)
 
     def load_configurations_from_file(self, channel_name, file_path):  # noqa: N802
         self._invoke(
@@ -542,13 +542,13 @@ class GrpcStubInterpreter(object):
     def self_calibrate_range(self, steps_to_omit, minimum_frequency, maximum_frequency, minimum_reference_level, maximum_reference_level):  # noqa: N802
         self._invoke(
             self._client.SelfCalibrateRange,
-            grpc_types.SelfCalibrateRangeRequest(vi=self._vi, steps_to_omit_raw=steps_to_omit.value, min_frequency=minimum_frequency, max_frequency=maximum_frequency, min_reference_level=minimum_reference_level, max_reference_level=maximum_reference_level),
+            grpc_types.SelfCalibrateRangeRequest(vi=self._vi, steps_to_omit=steps_to_omit.value, min_frequency=minimum_frequency, max_frequency=maximum_frequency, min_reference_level=minimum_reference_level, max_reference_level=maximum_reference_level),
         )
 
     def send_software_edge_trigger(self, trigger, trigger_identifier):  # noqa: N802
         self._invoke(
             self._client.SendSoftwareEdgeTrigger,
-            grpc_types.SendSoftwareEdgeTriggerRequest(vi=self._vi, trigger_raw=trigger.value, trigger_identifier=trigger_identifier),
+            grpc_types.SendSoftwareEdgeTriggerRequest(vi=self._vi, trigger=trigger.value, trigger_identifier=trigger_identifier),
         )
 
     def set_attribute_vi_boolean(self, channel_name, attribute_id, value):  # noqa: N802

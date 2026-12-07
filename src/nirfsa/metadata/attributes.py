@@ -465,6 +465,7 @@ attributes = {
             ]
         },
         'enum': 'ReferenceClockSource',
+        'grpc_enum': None,
         'lv_property': 'Clocking:Ref Clock Source',
         'name': 'REF_CLOCK_SOURCE',
         'type': 'ViString'
@@ -512,6 +513,7 @@ attributes = {
             ]
         },
         'enum': 'DigitizerSampleClockTimebaseSource',
+        'grpc_enum': None,
         'lv_property': 'Clocking:Digitizer Sample Clock Timebase Source',
         'name': 'DIGITIZER_SAMPLE_CLOCK_TIMEBASE_SOURCE',
         'type': 'ViString'
@@ -573,6 +575,7 @@ attributes = {
             ]
         },
         'enum': 'StartTriggerType',
+        'grpc_enum': None,
         'lv_property': 'Triggers:Start:Type',
         'name': 'START_TRIGGER_TYPE',
         'type': 'ViInt32'
@@ -689,6 +692,7 @@ attributes = {
                 'Description'
             ]
         },
+        'grpc_enum': 'TriggerSource',
         'lv_property': 'Triggers:Start:Digital Edge:Source',
         'name': 'DIGITAL_EDGE_START_TRIGGER_SOURCE',
         'type': 'ViString'
@@ -830,6 +834,7 @@ attributes = {
             ]
         },
         'enum': 'ExportOutputTerminal',
+        'grpc_enum': None,
         'lv_property': 'Triggers:Start:Export:Output Terminal',
         'name': 'EXPORTED_START_TRIGGER_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -983,6 +988,7 @@ attributes = {
                 'Description'
             ]
         },
+        'grpc_enum': 'TriggerSource',
         'lv_property': 'Triggers:Ref:Digital Edge:Source',
         'name': 'DIGITAL_EDGE_REF_TRIGGER_SOURCE',
         'type': 'ViString'
@@ -1121,6 +1127,7 @@ attributes = {
             ]
         },
         'enum': 'ExportOutputTerminal',
+        'grpc_enum': None,
         'lv_property': 'Triggers:Ref:Export:Output Terminal',
         'name': 'EXPORTED_REF_TRIGGER_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -1184,6 +1191,7 @@ attributes = {
             ]
         },
         'enum': 'AdvanceTriggerType',
+        'grpc_enum': None,
         'lv_property': 'Triggers:Advance:Type',
         'name': 'ADVANCE_TRIGGER_TYPE',
         'type': 'ViInt32'
@@ -1300,6 +1308,7 @@ attributes = {
                 'Description'
             ]
         },
+        'grpc_enum': 'TriggerSource',
         'lv_property': 'Triggers:Advance:Digital Edge:Source',
         'name': 'DIGITAL_EDGE_ADVANCE_TRIGGER_SOURCE',
         'type': 'ViString'
@@ -1413,6 +1422,7 @@ attributes = {
             ]
         },
         'enum': 'ExportOutputTerminal',
+        'grpc_enum': None,
         'lv_property': 'Triggers:Advance:Export:Output Terminal',
         'name': 'EXPORTED_ADVANCE_TRIGGER_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -1442,6 +1452,7 @@ attributes = {
             ]
         },
         'enum': 'ArmReferenceTriggerType',
+        'grpc_enum': None,
         'lv_property': 'Triggers:Arm Ref:Type',
         'name': 'ARM_REF_TRIGGER_TYPE',
         'type': 'ViInt32'
@@ -1558,6 +1569,7 @@ attributes = {
                 'Description'
             ]
         },
+        'grpc_enum': 'TriggerSource',
         'lv_property': 'Triggers:Arm Ref:Digital Edge:Source',
         'name': 'DIGITAL_EDGE_ARM_REF_TRIGGER_SOURCE',
         'type': 'ViString'
@@ -1671,6 +1683,7 @@ attributes = {
             ]
         },
         'enum': 'ExportOutputTerminal',
+        'grpc_enum': None,
         'lv_property': 'Events:Ready For Start:Output Terminal',
         'name': 'EXPORTED_READY_FOR_START_EVENT_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -1784,6 +1797,7 @@ attributes = {
             ]
         },
         'enum': 'ExportOutputTerminal',
+        'grpc_enum': None,
         'lv_property': 'Events:Ready For Advance:Output Terminal',
         'name': 'EXPORTED_READY_FOR_ADVANCE_EVENT_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -1897,6 +1911,7 @@ attributes = {
             ]
         },
         'enum': 'ExportOutputTerminal',
+        'grpc_enum': None,
         'lv_property': 'Events:Ready For Ref:Output Terminal',
         'name': 'EXPORTED_READY_FOR_REF_EVENT_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -2010,6 +2025,7 @@ attributes = {
             ]
         },
         'enum': 'ExportOutputTerminal',
+        'grpc_enum': None,
         'lv_property': 'Events:End Of Record:Output Terminal',
         'name': 'EXPORTED_END_OF_RECORD_EVENT_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -2309,6 +2325,7 @@ attributes = {
             ]
         },
         'enum': 'ExportOutputTerminal',
+        'grpc_enum': None,
         'lv_property': 'Events:Done:Output Terminal',
         'name': 'EXPORTED_DONE_EVENT_OUTPUT_TERMINAL',
         'type': 'ViString'
@@ -2586,6 +2603,7 @@ attributes = {
             ]
         },
         'enum': 'DigitizerDitherEnabled',
+        'grpc_enum': None,
         'lv_property': 'Signal Path:Digitizer Dither Enabled',
         'name': 'DIGITIZER_DITHER_ENABLED',
         'type': 'ViInt32'
@@ -3200,6 +3218,7 @@ attributes = {
             ]
         },
         'enum': 'LoSource',
+        'grpc_enum': None,
         'lv_property': 'Signal Path:LO Source',
         'name': 'LO_SOURCE',
         'supported_rep_caps': [
@@ -3275,6 +3294,7 @@ attributes = {
             ]
         },
         'enum': 'InputIsolationEnabled',
+        'grpc_enum': None,
         'lv_property': 'Signal Path:Advanced:Input Isolation Enabled',
         'name': 'INPUT_ISOLATION_ENABLED',
         'type': 'ViInt32'
@@ -3388,6 +3408,7 @@ attributes = {
             ]
         },
         'enum': 'LoPllFractionalModeEnabled',
+        'grpc_enum': None,
         'lv_property': 'Device Specific:Vector Signal Transceiver:Signal Path:LO PLL Fractional Mode Enabled',
         'name': 'LO_PLL_FRACTIONAL_MODE_ENABLED',
         'supported_rep_caps': [
@@ -3452,6 +3473,7 @@ attributes = {
             ]
         },
         'enum': 'ReferenceTriggerOspDelayEnabled',
+        'grpc_enum': None,
         'lv_property': 'Triggers:Ref:Advanced:OSP Delay Enabled',
         'name': 'REF_TRIGGER_OSP_DELAY_ENABLED',
         'type': 'ViInt32'
@@ -3579,6 +3601,7 @@ attributes = {
             ]
         },
         'enum': 'SmoothSpectrumEnabled',
+        'grpc_enum': None,
         'lv_property': 'Acquisition:Spectrum:Smooth Spectrum Enabled',
         'name': 'SMOOTH_SPECTRUM_ENABLED',
         'type': 'ViInt32'
@@ -3624,6 +3647,7 @@ attributes = {
             ]
         },
         'enum': 'NoiseSourcePowerEnabled',
+        'grpc_enum': None,
         'lv_property': 'Device Specific:5606:Noise Source Power Enabled',
         'name': 'NOISE_SOURCE_POWER_ENABLED',
         'type': 'ViInt32'
@@ -3704,6 +3728,7 @@ attributes = {
             ]
         },
         'enum': 'Lo2ExportEnabled',
+        'grpc_enum': None,
         'lv_property': 'Signal Path:LO2 Export Enabled',
         'name': 'LO2_EXPORT_ENABLED',
         'type': 'ViInt32'
@@ -3782,6 +3807,7 @@ attributes = {
             ]
         },
         'enum': 'AllowOutOfSpecificationUserSettings',
+        'grpc_enum': None,
         'lv_property': 'Acquisition:Advanced:Allow Out Of Specification User Settings',
         'name': 'ALLOW_OUT_OF_SPECIFICATION_USER_SETTINGS',
         'type': 'ViInt32'
@@ -3888,6 +3914,7 @@ attributes = {
             ]
         },
         'enum': 'RfOutLoExport',
+        'grpc_enum': None,
         'lv_property': 'Signal Path:RF Out LO Export Enabled',
         'name': 'RF_OUT_LO_EXPORT_ENABLED',
         'type': 'ViInt32'
@@ -3913,6 +3940,7 @@ attributes = {
             ]
         },
         'enum': 'LoOutExportConfigureFromRfsg',
+        'grpc_enum': None,
         'lv_property': 'Signal Path:LO Out Export Configure From RFSG',
         'name': 'LO_OUT_EXPORT_CONFIGURE_FROM_RFSG',
         'type': 'ViInt32'
@@ -4121,6 +4149,7 @@ attributes = {
             'description': 'Specifies the Reference Clock Rate, in Hz, of the signal sent to the Ref Clock Exported Terminal.\n\n**Default Value**: 10 MHz\n\n**Valid Values**:\n\nPXIe-5820/5830/5831/5832/5840/5841: 10 MHz\n\nPXIe-5842: 10 MHz, 100 MHz, 1 GHz\n\nPXIe-5860: 10 MHz, 100 MHz\n\n**Supported Devices**: PXIe-5820/5830/5831/5832/5840/5841/5842/5860'
         },
         'enum': 'ReferenceClockExportedRate',
+        'grpc_enum': None,
         'lv_property': 'Clocking:Ref Clock Exported Rate:Ref Clock Exported Rate',
         'name': 'EXPORTED_REF_CLOCK_RATE',
         'type': 'ViReal64'

@@ -194,6 +194,11 @@ class NiRFSAStub(object):
                 request_serializer=nirfsa__pb2.DisableAdvanceTriggerRequest.SerializeToString,
                 response_deserializer=nirfsa__pb2.DisableAdvanceTriggerResponse.FromString,
                 )
+        self.DisableCalibrationPlane = channel.unary_unary(
+                '/nirfsa_grpc.NiRFSA/DisableCalibrationPlane',
+                request_serializer=nirfsa__pb2.DisableCalibrationPlaneRequest.SerializeToString,
+                response_deserializer=nirfsa__pb2.DisableCalibrationPlaneResponse.FromString,
+                )
         self.DisableRefTrigger = channel.unary_unary(
                 '/nirfsa_grpc.NiRFSA/DisableRefTrigger',
                 request_serializer=nirfsa__pb2.DisableRefTriggerRequest.SerializeToString,
@@ -203,6 +208,11 @@ class NiRFSAStub(object):
                 '/nirfsa_grpc.NiRFSA/DisableStartTrigger',
                 request_serializer=nirfsa__pb2.DisableStartTriggerRequest.SerializeToString,
                 response_deserializer=nirfsa__pb2.DisableStartTriggerResponse.FromString,
+                )
+        self.EnableCalibrationPlane = channel.unary_unary(
+                '/nirfsa_grpc.NiRFSA/EnableCalibrationPlane',
+                request_serializer=nirfsa__pb2.EnableCalibrationPlaneRequest.SerializeToString,
+                response_deserializer=nirfsa__pb2.EnableCalibrationPlaneResponse.FromString,
                 )
         self.EnableSessionAccess = channel.unary_unary(
                 '/nirfsa_grpc.NiRFSA/EnableSessionAccess',
@@ -760,6 +770,12 @@ class NiRFSAServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def DisableCalibrationPlane(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def DisableRefTrigger(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -767,6 +783,12 @@ class NiRFSAServicer(object):
         raise NotImplementedError('Method not implemented!')
 
     def DisableStartTrigger(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def EnableCalibrationPlane(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -1357,6 +1379,11 @@ def add_NiRFSAServicer_to_server(servicer, server):
                     request_deserializer=nirfsa__pb2.DisableAdvanceTriggerRequest.FromString,
                     response_serializer=nirfsa__pb2.DisableAdvanceTriggerResponse.SerializeToString,
             ),
+            'DisableCalibrationPlane': grpc.unary_unary_rpc_method_handler(
+                    servicer.DisableCalibrationPlane,
+                    request_deserializer=nirfsa__pb2.DisableCalibrationPlaneRequest.FromString,
+                    response_serializer=nirfsa__pb2.DisableCalibrationPlaneResponse.SerializeToString,
+            ),
             'DisableRefTrigger': grpc.unary_unary_rpc_method_handler(
                     servicer.DisableRefTrigger,
                     request_deserializer=nirfsa__pb2.DisableRefTriggerRequest.FromString,
@@ -1366,6 +1393,11 @@ def add_NiRFSAServicer_to_server(servicer, server):
                     servicer.DisableStartTrigger,
                     request_deserializer=nirfsa__pb2.DisableStartTriggerRequest.FromString,
                     response_serializer=nirfsa__pb2.DisableStartTriggerResponse.SerializeToString,
+            ),
+            'EnableCalibrationPlane': grpc.unary_unary_rpc_method_handler(
+                    servicer.EnableCalibrationPlane,
+                    request_deserializer=nirfsa__pb2.EnableCalibrationPlaneRequest.FromString,
+                    response_serializer=nirfsa__pb2.EnableCalibrationPlaneResponse.SerializeToString,
             ),
             'EnableSessionAccess': grpc.unary_unary_rpc_method_handler(
                     servicer.EnableSessionAccess,
@@ -2325,6 +2357,23 @@ class NiRFSA(object):
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
 
     @staticmethod
+    def DisableCalibrationPlane(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/nirfsa_grpc.NiRFSA/DisableCalibrationPlane',
+            nirfsa__pb2.DisableCalibrationPlaneRequest.SerializeToString,
+            nirfsa__pb2.DisableCalibrationPlaneResponse.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
     def DisableRefTrigger(request,
             target,
             options=(),
@@ -2355,6 +2404,23 @@ class NiRFSA(object):
         return grpc.experimental.unary_unary(request, target, '/nirfsa_grpc.NiRFSA/DisableStartTrigger',
             nirfsa__pb2.DisableStartTriggerRequest.SerializeToString,
             nirfsa__pb2.DisableStartTriggerResponse.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
+    def EnableCalibrationPlane(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/nirfsa_grpc.NiRFSA/EnableCalibrationPlane',
+            nirfsa__pb2.EnableCalibrationPlaneRequest.SerializeToString,
+            nirfsa__pb2.EnableCalibrationPlaneResponse.FromString,
             options, channel_credentials,
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
 

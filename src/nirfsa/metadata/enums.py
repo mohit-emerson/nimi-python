@@ -937,6 +937,30 @@ enums = {
                 'name': 'NIRFSA_VAL_EXT_CAL_IF_FILTER_PATH_8',
                 'python_name': 'EXT_CAL_IF_FILTER_PATH_8',
                 'value': 2107
+            },
+            {
+                'documentation': {
+                    'description': 'Specifies that the 100 MHz filter path is used during calibration.'
+                },
+                'name': 'NIRFSA_VAL_PATH_9',
+                'python_name': 'EXT_CAL_IF_FILTER_PATH_9',
+                'value': 2108
+            },
+            {
+                'documentation': {
+                    'description': 'Specifies that the 320 MHz filter path is used during calibration.'
+                },
+                'name': 'NIRFSA_VAL_PATH_10',
+                'python_name': 'EXT_CAL_IF_FILTER_PATH_10',
+                'value': 2109
+            },
+            {
+                'documentation': {
+                    'description': 'Specifies that the 765 MHz filter path is used during calibration.'
+                },
+                'name': 'NIRFSA_VAL_PATH_11',
+                'python_name': 'EXT_CAL_IF_FILTER_PATH_11',
+                'value': 2110
             }
         ]
     },
@@ -1699,7 +1723,8 @@ enums = {
                 'documentation': {
                     'description': 'Export the clock on the REF OUT terminal on the PXIe-5694. This value is valid only for the PXIe-5667.'
                 },
-                'name': 'NIRFSA_VAL_IF_COND_REF_OUT',
+                'name': 'NIRFSA_VAL_IF_COND_REF_OUT_STR',
+                'python_name': 'IF_COND_REF_OUT',
                 'value': 'IFCondRefOut'
             }
         ]

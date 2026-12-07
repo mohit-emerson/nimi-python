@@ -89,10 +89,7 @@ class GrpcStubInterpreter(object):
         )
 
     def change_external_calibration_password(self, old_password, new_password):  # noqa: N802
-        self._invoke(
-            self._client.ChangeExternalCalibrationPassword,
-            grpc_types.ChangeExternalCalibrationPasswordRequest(vi=self._vi, old_password=old_password, new_password=new_password),
-        )
+        raise NotImplementedError('change_external_calibration_password is not supported over gRPC')
 
     def check_generation_status(self):  # noqa: N802
         response = self._invoke(
@@ -172,7 +169,7 @@ class GrpcStubInterpreter(object):
     def configure_digital_level_script_trigger(self, trigger_id, source, level):  # noqa: N802
         self._invoke(
             self._client.ConfigureDigitalLevelScriptTrigger,
-            grpc_types.ConfigureDigitalLevelScriptTriggerRequest(vi=self._vi, trigger_id_raw=trigger_id, source=source, level=level),
+            grpc_types.ConfigureDigitalLevelScriptTriggerRequest(vi=self._vi, trigger_id_raw=trigger_id, source_raw=source, level_raw=level),
         )
 
     def configure_rf(self, frequency, power_level):  # noqa: N802
@@ -184,7 +181,7 @@ class GrpcStubInterpreter(object):
     def configure_ref_clock(self, ref_clock_source, ref_clock_rate):  # noqa: N802
         self._invoke(
             self._client.ConfigureRefClock,
-            grpc_types.ConfigureRefClockRequest(vi=self._vi, ref_clock_source=ref_clock_source, ref_clock_rate=ref_clock_rate),
+            grpc_types.ConfigureRefClockRequest(vi=self._vi, ref_clock_source_raw=ref_clock_source, ref_clock_rate=ref_clock_rate),
         )
 
     def configure_software_script_trigger(self, trigger_id):  # noqa: N802
@@ -234,6 +231,12 @@ class GrpcStubInterpreter(object):
             grpc_types.DeleteScriptRequest(vi=self._vi, script_name=script_name),
         )
 
+    def disable_calibration_plane(self, channel_name):  # noqa: N802
+        self._invoke(
+            self._client.DisableCalibrationPlane,
+            grpc_types.DisableCalibrationPlaneRequest(vi=self._vi, channel_name=channel_name),
+        )
+
     def disable_script_trigger(self, trigger_id):  # noqa: N802
         self._invoke(
             self._client.DisableScriptTrigger,
@@ -244,6 +247,12 @@ class GrpcStubInterpreter(object):
         self._invoke(
             self._client.DisableStartTrigger,
             grpc_types.DisableStartTriggerRequest(vi=self._vi),
+        )
+
+    def enable_calibration_plane(self, channel_name):  # noqa: N802
+        self._invoke(
+            self._client.EnableCalibrationPlane,
+            grpc_types.EnableCalibrationPlaneRequest(vi=self._vi, channel_name=channel_name),
         )
 
     def error_message(self, error_code):  # noqa: N802
@@ -358,7 +367,7 @@ class GrpcStubInterpreter(object):
     def get_self_calibration_date_and_time(self, module):  # noqa: N802
         response = self._invoke(
             self._client.GetSelfCalibrationDateAndTime,
-            grpc_types.GetSelfCalibrationDateAndTimeRequest(vi=self._vi, module=module.value),
+            grpc_types.GetSelfCalibrationDateAndTimeRequest(vi=self._vi, module_raw=module.value),
         )
         return response.year, response.month, response.day, response.hour, response.minute, response.second
 
@@ -372,7 +381,7 @@ class GrpcStubInterpreter(object):
     def get_terminal_name(self, signal, signal_identifier):  # noqa: N802
         response = self._invoke(
             self._client.GetTerminalName,
-            grpc_types.GetTerminalNameRequest(vi=self._vi, signal_raw=signal.value, signal_identifier_raw=signal_identifier),
+            grpc_types.GetTerminalNameRequest(vi=self._vi, signal=signal.value, signal_identifier_raw=signal_identifier),
         )
         return response.terminal_name
 
@@ -494,7 +503,7 @@ class GrpcStubInterpreter(object):
     def send_software_edge_trigger(self, trigger, trigger_identifier):  # noqa: N802
         self._invoke(
             self._client.SendSoftwareEdgeTrigger,
-            grpc_types.SendSoftwareEdgeTriggerRequest(vi=self._vi, trigger_raw=trigger.value, trigger_identifier_raw=trigger_identifier.value),
+            grpc_types.SendSoftwareEdgeTriggerRequest(vi=self._vi, trigger=trigger.value, trigger_identifier_raw=trigger_identifier.value),
         )
 
     def set_arb_waveform_next_write_position(self, waveform_name, relative_to, offset):  # noqa: N802

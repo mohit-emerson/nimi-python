@@ -141,23 +141,19 @@ class AutomaticThermalCorrection(Enum):
 class DeembeddingType(Enum):
     NONE = 25000
     r'''
-    De-embedding is not applied to the measurement.
+    De-embedding is not applied to the generation.
     '''
     SCALAR = 25001
     r'''
-    De-embeds the measurement using only the gain term.
+    De-embeds the generation using only the gain term at center frequency.
     '''
     VECTOR = 25002
     r'''
-    De-embeds the measurement using the gain term and the reflection term.
+    De-embeds the generation using the gain term and the reflection term.
     '''
     AMPLITUDE_FLATNESS = 25003
     r'''
-    De-embeds the measurement using wideband amplitude flatness correction.
-    '''
-    AMPLITUDE_AND_PHASE_FLATNESS = 25004
-    r'''
-    De-embeds the measurement using wideband amplitude and phase flatness correction.
+    De-embeds the generation using the gain term across the instantaneous bandwidth of the device.
     '''
 
 

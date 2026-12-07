@@ -249,6 +249,11 @@ class NiRFSGStub(object):
                 request_serializer=nirfsg__pb2.DisableAllModulationRequest.SerializeToString,
                 response_deserializer=nirfsg__pb2.DisableAllModulationResponse.FromString,
                 )
+        self.DisableCalibrationPlane = channel.unary_unary(
+                '/nirfsg_grpc.NiRFSG/DisableCalibrationPlane',
+                request_serializer=nirfsg__pb2.DisableCalibrationPlaneRequest.SerializeToString,
+                response_deserializer=nirfsg__pb2.DisableCalibrationPlaneResponse.FromString,
+                )
         self.DisableConfigurationListStepTrigger = channel.unary_unary(
                 '/nirfsg_grpc.NiRFSG/DisableConfigurationListStepTrigger',
                 request_serializer=nirfsg__pb2.DisableConfigurationListStepTriggerRequest.SerializeToString,
@@ -263,6 +268,11 @@ class NiRFSGStub(object):
                 '/nirfsg_grpc.NiRFSG/DisableStartTrigger',
                 request_serializer=nirfsg__pb2.DisableStartTriggerRequest.SerializeToString,
                 response_deserializer=nirfsg__pb2.DisableStartTriggerResponse.FromString,
+                )
+        self.EnableCalibrationPlane = channel.unary_unary(
+                '/nirfsg_grpc.NiRFSG/EnableCalibrationPlane',
+                request_serializer=nirfsg__pb2.EnableCalibrationPlaneRequest.SerializeToString,
+                response_deserializer=nirfsg__pb2.EnableCalibrationPlaneResponse.FromString,
                 )
         self.ErrorMessage = channel.unary_unary(
                 '/nirfsg_grpc.NiRFSG/ErrorMessage',
@@ -288,11 +298,6 @@ class NiRFSGStub(object):
                 '/nirfsg_grpc.NiRFSG/GetAllScriptNames',
                 request_serializer=nirfsg__pb2.GetAllScriptNamesRequest.SerializeToString,
                 response_deserializer=nirfsg__pb2.GetAllScriptNamesResponse.FromString,
-                )
-        self.GetScript = channel.unary_unary(
-                '/nirfsg_grpc.NiRFSG/GetScript',
-                request_serializer=nirfsg__pb2.GetScriptRequest.SerializeToString,
-                response_deserializer=nirfsg__pb2.GetScriptResponse.FromString,
                 )
         self.GetAttributeViBoolean = channel.unary_unary(
                 '/nirfsg_grpc.NiRFSG/GetAttributeViBoolean',
@@ -348,6 +353,11 @@ class NiRFSGStub(object):
                 '/nirfsg_grpc.NiRFSG/GetMaxSettablePower',
                 request_serializer=nirfsg__pb2.GetMaxSettablePowerRequest.SerializeToString,
                 response_deserializer=nirfsg__pb2.GetMaxSettablePowerResponse.FromString,
+                )
+        self.GetScript = channel.unary_unary(
+                '/nirfsg_grpc.NiRFSG/GetScript',
+                request_serializer=nirfsg__pb2.GetScriptRequest.SerializeToString,
+                response_deserializer=nirfsg__pb2.GetScriptResponse.FromString,
                 )
         self.GetSelfCalibrationDateAndTime = channel.unary_unary(
                 '/nirfsg_grpc.NiRFSG/GetSelfCalibrationDateAndTime',
@@ -866,6 +876,12 @@ class NiRFSGServicer(object):
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def DisableCalibrationPlane(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def DisableConfigurationListStepTrigger(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -879,6 +895,12 @@ class NiRFSGServicer(object):
         raise NotImplementedError('Method not implemented!')
 
     def DisableStartTrigger(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def EnableCalibrationPlane(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -909,12 +931,6 @@ class NiRFSGServicer(object):
         raise NotImplementedError('Method not implemented!')
 
     def GetAllScriptNames(self, request, context):
-        """Missing associated documentation comment in .proto file."""
-        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
-        context.set_details('Method not implemented!')
-        raise NotImplementedError('Method not implemented!')
-
-    def GetScript(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -981,6 +997,12 @@ class NiRFSGServicer(object):
         raise NotImplementedError('Method not implemented!')
 
     def GetMaxSettablePower(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetScript(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -1500,6 +1522,11 @@ def add_NiRFSGServicer_to_server(servicer, server):
                     request_deserializer=nirfsg__pb2.DisableAllModulationRequest.FromString,
                     response_serializer=nirfsg__pb2.DisableAllModulationResponse.SerializeToString,
             ),
+            'DisableCalibrationPlane': grpc.unary_unary_rpc_method_handler(
+                    servicer.DisableCalibrationPlane,
+                    request_deserializer=nirfsg__pb2.DisableCalibrationPlaneRequest.FromString,
+                    response_serializer=nirfsg__pb2.DisableCalibrationPlaneResponse.SerializeToString,
+            ),
             'DisableConfigurationListStepTrigger': grpc.unary_unary_rpc_method_handler(
                     servicer.DisableConfigurationListStepTrigger,
                     request_deserializer=nirfsg__pb2.DisableConfigurationListStepTriggerRequest.FromString,
@@ -1514,6 +1541,11 @@ def add_NiRFSGServicer_to_server(servicer, server):
                     servicer.DisableStartTrigger,
                     request_deserializer=nirfsg__pb2.DisableStartTriggerRequest.FromString,
                     response_serializer=nirfsg__pb2.DisableStartTriggerResponse.SerializeToString,
+            ),
+            'EnableCalibrationPlane': grpc.unary_unary_rpc_method_handler(
+                    servicer.EnableCalibrationPlane,
+                    request_deserializer=nirfsg__pb2.EnableCalibrationPlaneRequest.FromString,
+                    response_serializer=nirfsg__pb2.EnableCalibrationPlaneResponse.SerializeToString,
             ),
             'ErrorMessage': grpc.unary_unary_rpc_method_handler(
                     servicer.ErrorMessage,
@@ -1539,11 +1571,6 @@ def add_NiRFSGServicer_to_server(servicer, server):
                     servicer.GetAllScriptNames,
                     request_deserializer=nirfsg__pb2.GetAllScriptNamesRequest.FromString,
                     response_serializer=nirfsg__pb2.GetAllScriptNamesResponse.SerializeToString,
-            ),
-            'GetScript': grpc.unary_unary_rpc_method_handler(
-                    servicer.GetScript,
-                    request_deserializer=nirfsg__pb2.GetScriptRequest.FromString,
-                    response_serializer=nirfsg__pb2.GetScriptResponse.SerializeToString,
             ),
             'GetAttributeViBoolean': grpc.unary_unary_rpc_method_handler(
                     servicer.GetAttributeViBoolean,
@@ -1599,6 +1626,11 @@ def add_NiRFSGServicer_to_server(servicer, server):
                     servicer.GetMaxSettablePower,
                     request_deserializer=nirfsg__pb2.GetMaxSettablePowerRequest.FromString,
                     response_serializer=nirfsg__pb2.GetMaxSettablePowerResponse.SerializeToString,
+            ),
+            'GetScript': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetScript,
+                    request_deserializer=nirfsg__pb2.GetScriptRequest.FromString,
+                    response_serializer=nirfsg__pb2.GetScriptResponse.SerializeToString,
             ),
             'GetSelfCalibrationDateAndTime': grpc.unary_unary_rpc_method_handler(
                     servicer.GetSelfCalibrationDateAndTime,
@@ -2640,6 +2672,23 @@ class NiRFSG(object):
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
 
     @staticmethod
+    def DisableCalibrationPlane(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/nirfsg_grpc.NiRFSG/DisableCalibrationPlane',
+            nirfsg__pb2.DisableCalibrationPlaneRequest.SerializeToString,
+            nirfsg__pb2.DisableCalibrationPlaneResponse.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
     def DisableConfigurationListStepTrigger(request,
             target,
             options=(),
@@ -2687,6 +2736,23 @@ class NiRFSG(object):
         return grpc.experimental.unary_unary(request, target, '/nirfsg_grpc.NiRFSG/DisableStartTrigger',
             nirfsg__pb2.DisableStartTriggerRequest.SerializeToString,
             nirfsg__pb2.DisableStartTriggerResponse.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
+    def EnableCalibrationPlane(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/nirfsg_grpc.NiRFSG/EnableCalibrationPlane',
+            nirfsg__pb2.EnableCalibrationPlaneRequest.SerializeToString,
+            nirfsg__pb2.EnableCalibrationPlaneResponse.FromString,
             options, channel_credentials,
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
 
@@ -2772,23 +2838,6 @@ class NiRFSG(object):
         return grpc.experimental.unary_unary(request, target, '/nirfsg_grpc.NiRFSG/GetAllScriptNames',
             nirfsg__pb2.GetAllScriptNamesRequest.SerializeToString,
             nirfsg__pb2.GetAllScriptNamesResponse.FromString,
-            options, channel_credentials,
-            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
-
-    @staticmethod
-    def GetScript(request,
-            target,
-            options=(),
-            channel_credentials=None,
-            call_credentials=None,
-            insecure=False,
-            compression=None,
-            wait_for_ready=None,
-            timeout=None,
-            metadata=None):
-        return grpc.experimental.unary_unary(request, target, '/nirfsg_grpc.NiRFSG/GetScript',
-            nirfsg__pb2.GetScriptRequest.SerializeToString,
-            nirfsg__pb2.GetScriptResponse.FromString,
             options, channel_credentials,
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
 
@@ -2976,6 +3025,23 @@ class NiRFSG(object):
         return grpc.experimental.unary_unary(request, target, '/nirfsg_grpc.NiRFSG/GetMaxSettablePower',
             nirfsg__pb2.GetMaxSettablePowerRequest.SerializeToString,
             nirfsg__pb2.GetMaxSettablePowerResponse.FromString,
+            options, channel_credentials,
+            insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
+
+    @staticmethod
+    def GetScript(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(request, target, '/nirfsg_grpc.NiRFSG/GetScript',
+            nirfsg__pb2.GetScriptRequest.SerializeToString,
+            nirfsg__pb2.GetScriptResponse.FromString,
             options, channel_credentials,
             insecure, call_credentials, compression, wait_for_ready, timeout, metadata)
 

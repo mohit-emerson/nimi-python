@@ -1226,6 +1226,36 @@ IFfilterSelection
 
 
 
+    .. py:attribute:: IFfilterSelection.EXT_CAL_IF_FILTER_PATH_9
+
+
+
+        Specifies that the 100 MHz filter path is used during calibration.
+
+        
+
+
+
+    .. py:attribute:: IFfilterSelection.EXT_CAL_IF_FILTER_PATH_10
+
+
+
+        Specifies that the 320 MHz filter path is used during calibration.
+
+        
+
+
+
+    .. py:attribute:: IFfilterSelection.EXT_CAL_IF_FILTER_PATH_11
+
+
+
+        Specifies that the 765 MHz filter path is used during calibration.
+
+        
+
+
+
 IqInPortTerminalConfiguration
 -----------------------------
 

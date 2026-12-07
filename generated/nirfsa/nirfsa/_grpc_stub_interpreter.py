@@ -89,10 +89,7 @@ class GrpcStubInterpreter(object):
         )
 
     def change_external_calibration_password(self, old_password, new_password):  # noqa: N802
-        self._invoke(
-            self._client.ChangeExternalCalibrationPassword,
-            grpc_types.ChangeExternalCalibrationPasswordRequest(vi=self._vi, old_password=old_password, new_password=new_password),
-        )
+        raise NotImplementedError('change_external_calibration_password is not supported over gRPC')
 
     def check_acquisition_status(self):  # noqa: N802
         response = self._invoke(
@@ -384,11 +381,7 @@ class GrpcStubInterpreter(object):
         return sparameters
 
     def get_deembedding_table_number_of_ports(self):  # noqa: N802
-        response = self._invoke(
-            self._client.GetDeembeddingTableNumberOfPorts,
-            grpc_types.GetDeembeddingTableNumberOfPortsRequest(vi=self._vi),
-        )
-        return response.number_of_ports
+        raise NotImplementedError('get_deembedding_table_number_of_ports is not supported over gRPC')
 
     def get_error(self):  # noqa: N802
         response = self._invoke(

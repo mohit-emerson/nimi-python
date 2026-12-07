@@ -170,7 +170,7 @@ ArmReferenceTriggerType
 
 
 
-        The Arm Reference Trigger is not asserted until a software trigger occurs. You can assert the software trigger by calling the :py:meth:`nirfsa.Session.send_software_edge_trigger` method and selecting :py:data:`~nirfsa.SoftwareTriggerType.ARM_REF` as the **trigger** parameter.
+        The Arm Reference Trigger is not asserted until a software trigger occurs. You can assert the software trigger by calling the :py:meth:`nirfsa.Session.send_software_edge_trigger` method and selecting :py:data:`~nirfsa.NIRFSA_VAL_ARM_REF_TRIGGER` as the **trigger** parameter.
 
         
 
@@ -1221,36 +1221,6 @@ IFfilterSelection
 
 
         Specifies that the 30 kHz filter path is used during calibration.
-
-        
-
-
-
-    .. py:attribute:: IFfilterSelection.EXT_CAL_IF_FILTER_PATH_9
-
-
-
-        Specifies that the 100 MHz filter path is used during calibration.
-
-        
-
-
-
-    .. py:attribute:: IFfilterSelection.EXT_CAL_IF_FILTER_PATH_10
-
-
-
-        Specifies that the 320 MHz filter path is used during calibration.
-
-        
-
-
-
-    .. py:attribute:: IFfilterSelection.EXT_CAL_IF_FILTER_PATH_11
-
-
-
-        Specifies that the 765 MHz filter path is used during calibration.
 
         
 
@@ -2986,6 +2956,16 @@ Signal
 
 
 
+    .. py:attribute:: Signal.READY_FOR_ADVANCE_EVENT
+
+
+
+        NI-RFSA routes a Ready for Advance Event.
+
+        
+
+
+
     .. py:attribute:: Signal.READY_FOR_REF_EVENT
 
 
@@ -3031,6 +3011,16 @@ Signal
 
 
         NI-RFSA routes a User Defined Signal.
+
+        
+
+
+
+    .. py:attribute:: Signal.ARM_REF_TRIGGER
+
+
+
+        NI-RFSA routes an Arm Reference Trigger.
 
         
 

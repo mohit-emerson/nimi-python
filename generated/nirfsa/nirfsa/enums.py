@@ -75,7 +75,7 @@ class ArmReferenceTriggerType(Enum):
     '''
     SOFTWARE_EDGE = 604
     r'''
-    The Arm Reference Trigger is not asserted until a software trigger occurs. You can assert the software trigger by calling the send_software_edge_trigger method and selecting SoftwareTriggerType.ARM_REF as the **trigger** parameter.
+    The Arm Reference Trigger is not asserted until a software trigger occurs. You can assert the software trigger by calling the send_software_edge_trigger method and selecting NIRFSA_VAL_ARM_REF_TRIGGER as the **trigger** parameter.
     '''
 
 
@@ -516,18 +516,6 @@ class IFfilterSelection(Enum):
     EXT_CAL_IF_FILTER_PATH_8 = 2107
     r'''
     Specifies that the 30 kHz filter path is used during calibration.
-    '''
-    EXT_CAL_IF_FILTER_PATH_9 = 2108
-    r'''
-    Specifies that the 100 MHz filter path is used during calibration.
-    '''
-    EXT_CAL_IF_FILTER_PATH_10 = 2109
-    r'''
-    Specifies that the 320 MHz filter path is used during calibration.
-    '''
-    EXT_CAL_IF_FILTER_PATH_11 = 2110
-    r'''
-    Specifies that the 765 MHz filter path is used during calibration.
     '''
 
 
@@ -1257,6 +1245,10 @@ class Signal(Enum):
     r'''
     NI-RFSA routes a Ready for Start Event.
     '''
+    READY_FOR_ADVANCE_EVENT = 1202
+    r'''
+    NI-RFSA routes a Ready for Advance Event.
+    '''
     READY_FOR_REF_EVENT = 1201
     r'''
     NI-RFSA routes a Ready for Reference Event..
@@ -1276,6 +1268,10 @@ class Signal(Enum):
     USER = 1206
     r'''
     NI-RFSA routes a User Defined Signal.
+    '''
+    ARM_REF_TRIGGER = 1103
+    r'''
+    NI-RFSA routes an Arm Reference Trigger.
     '''
 
 

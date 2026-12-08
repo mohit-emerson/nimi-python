@@ -927,10 +927,6 @@ class ReferenceClockExportedTerminal(Enum):
     r'''
     Export the clock on the CLK OUT terminal on the IF digitizer. This value is not valid for the PXIe-5644/5645/5646 or PXIe-5820/5830/5831/5832/5840/5841.
     '''
-    IF_COND_REF_OUT = 'IFCondRefOut'
-    r'''
-    Export the clock on the REF OUT terminal on the PXIe-5694. This value is valid only for the PXIe-5667.
-    '''
 
 
 class ReferenceClockSource(Enum):

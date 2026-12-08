@@ -1694,14 +1694,6 @@ enums = {
                 'name': 'NIRFSA_VAL_CLK_OUT_STR',
                 'python_name': 'CLK_OUT',
                 'value': 'ClkOut'
-            },
-            {
-                'documentation': {
-                    'description': 'Export the clock on the REF OUT terminal on the PXIe-5694. This value is valid only for the PXIe-5667.'
-                },
-                'name': 'NIRFSA_VAL_IF_COND_REF_OUT',
-                'python_name': 'IF_COND_REF_OUT',
-                'value': 'IFCondRefOut'
             }
         ]
     },

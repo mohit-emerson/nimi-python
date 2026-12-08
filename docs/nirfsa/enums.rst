@@ -2196,16 +2196,6 @@ ReferenceClockExportedTerminal
 
 
 
-    .. py:attribute:: ReferenceClockExportedTerminal.IF_COND_REF_OUT
-
-
-
-        Export the clock on the REF OUT terminal on the PXIe-5694. This value is valid only for the PXIe-5667.
-
-        
-
-
-
 ReferenceClockSource
 --------------------
 
